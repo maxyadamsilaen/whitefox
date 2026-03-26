@@ -1,6 +1,7 @@
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from mangum import Mangum
 
 from app.routes.books import router as books_router
 
@@ -40,3 +41,4 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
             "detail": "Invalid request payload."
         }
     )
+handler = Mangum(app)
