@@ -1,0 +1,49 @@
+service: fastapi-books-api
+
+frameworkVersion: '4'
+
+provider:
+  name: aws
+  runtime: python3.12
+  region: ap-southeast-1
+  stage: dev
+  environment:
+    DYNAMODB_TABLE_NAME: books
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - dynamodb:GetItem
+            - dynamodb:PutItem
+          Resource:
+            - arn:aws:dynamodb:ap-southeast-1:*:table/books
+
+functions:
+  api:
+    handler: app.main.handler
+    events:
+      - httpApi:
+          path: /{proxy+}
+          method: any
+      - httpApi:
+          path: /
+          method: any
+
+package:
+  patterns:
+    - '!venv/**'
+    - '!node_modules/**'
+    - '!tests/**'
+    - '!.idea/**'
+    - '!.pytest_cache/**'
+    - '!AWSCLIV2.pkg'
+    - '!.env'
+
+custom:
+  pythonRequirements:
+    dockerizePip: true
+    slim: true
+    invalidateCaches: true
+    useStaticCache: false
+    useDownloadCache: false
