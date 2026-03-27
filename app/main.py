@@ -1,11 +1,21 @@
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from mangum import Mangum
 
+from app.config import settings
 from app.routes.books import router as books_router
 
 app = FastAPI(title="Books API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.CORS_ALLOW_ORIGINS,
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"]
+)
 
 app.include_router(books_router)
 
@@ -41,4 +51,6 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
             "detail": "Invalid request payload."
         }
     )
+
+
 handler = Mangum(app)

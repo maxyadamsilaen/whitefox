@@ -1,7 +1,4 @@
-from tests.conftest import client
-
-
-def test_create_and_get_book_integration():
+def test_create_and_get_book_integration(client, fake_dynamo_table):
     payload = {
         "id": "/books/id100",
         "author": "/authors/id100",

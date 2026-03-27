@@ -9,7 +9,7 @@ router = APIRouter()
 @router.post("/api/books", response_model=BookResponse, status_code=status.HTTP_201_CREATED)
 def create_book(book: BookRequest):
     try:
-        created_book = book_service.create_book(book.dict())
+        created_book = book_service.create_book(book.model_dump())
         return created_book
     except Exception:
         raise HTTPException(

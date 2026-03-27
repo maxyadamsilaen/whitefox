@@ -1,0 +1,22 @@
+{
+  "name": "fastapi-books-api",
+  "version": "1.0.0",
+  "description": "FastAPI books API deployed with Serverless Framework on AWS Lambda and API Gateway.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "pytest -q",
+    "deploy": "serverless deploy",
+    "remove": "serverless remove"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "serverless": "^4.23.0",
+    "serverless-python-requirements": "^6.1.2"
+  }
+}

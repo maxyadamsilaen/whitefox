@@ -7,8 +7,18 @@ provider:
   runtime: python3.12
   region: ap-southeast-1
   stage: dev
+  httpApi:
+    cors:
+      allowedOrigins:
+        - '*'
+      allowedHeaders:
+        - '*'
+      allowedMethods:
+        - GET
+        - POST
+        - OPTIONS
   environment:
-    DYNAMODB_TABLE_NAME: books
+    DYNAMODB_TABLE_NAME: ${self:service}-${self:provider.stage}-books
   iam:
     role:
       statements:
@@ -17,7 +27,7 @@ provider:
             - dynamodb:GetItem
             - dynamodb:PutItem
           Resource:
-            - arn:aws:dynamodb:ap-southeast-1:*:table/books
+            - !GetAtt BooksTable.Arn
 
 functions:
   api:
@@ -47,3 +57,17 @@ custom:
     invalidateCaches: true
     useStaticCache: false
     useDownloadCache: false
+
+resources:
+  Resources:
+    BooksTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: ${self:provider.environment.DYNAMODB_TABLE_NAME}
+        BillingMode: PAY_PER_REQUEST
+        AttributeDefinitions:
+          - AttributeName: id
+            AttributeType: S
+        KeySchema:
+          - AttributeName: id
+            KeyType: HASH
